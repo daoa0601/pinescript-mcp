@@ -210,9 +210,7 @@ This server generates PineScript v6 code, which includes:
 
 ### Disclaimer
 
-- Test all strategies thoroughly before live trading
-- Past performance does not guarantee future results
-- This tool is for educational purposes
+- Depending on how complicated the stratgies are, the generation will not work completely correct. Always vet the output made by agents in comparison to the strategy in question
 
 ## Development
 
