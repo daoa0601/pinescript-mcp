@@ -13,7 +13,9 @@
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest --watch",
     "test:ui": "vitest --ui",
-    "lint": "eslint src/ tests/"
+    "lint": "eslint src/ tests/",
+    "release": "bash scripts/build-release.sh",
+    "prerelease": "npm run build && npm run test:run"
   },
   "keywords": [
     "tradingview",

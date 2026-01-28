@@ -51,7 +51,20 @@ export function registerWebhookTools(server: McpServer) {
   // Tool: Generate Alert Message
   server.tool(
     "generate_alert_message",
-    "Generate a TradingView alert message template for webhooks",
+    `Generate a TradingView alert message template for webhook integrations.
+
+Use this tool when the user wants to:
+- Send trading signals to external services (Discord, Telegram, trading bots)
+- Create structured alert messages with dynamic data
+- Set up automated notification systems
+
+Generates message templates with TradingView placeholders like {{ticker}}, {{close}}, {{timenow}} that get replaced with real values when the alert fires.
+
+format options:
+- "json": Structured data for webhook receivers (recommended for automation)
+- "plain": Human-readable text for notifications
+
+Also provides setup instructions for configuring TradingView alerts.`,
     GenerateAlertMessageSchema.shape,
     async (args) => {
       const params = GenerateAlertMessageSchema.parse(args);
@@ -72,7 +85,26 @@ export function registerWebhookTools(server: McpServer) {
   // Tool: Generate Webhook Server
   server.tool(
     "generate_webhook_server",
-    "Generate boilerplate code for a webhook server that receives TradingView alerts",
+    `Generate complete server code for receiving TradingView webhook alerts.
+
+Use this tool when the user wants to:
+- Receive trading signals on their own server
+- Process alerts and forward to other services (Telegram, Discord)
+- Log signals and build a trade history
+- Connect TradingView to trading bots or execution systems
+
+Supported frameworks:
+- "express": Node.js/JavaScript (most common)
+- "fastapi": Python with async support (includes auto-generated API docs)
+- "flask": Python simple/lightweight
+
+Features available:
+- authentication: API key validation for security
+- logging: Request logging for debugging
+- persistence: Save signals to JSON or SQLite
+- telegramNotify/discordNotify: Forward alerts to messaging platforms
+
+Includes complete setup instructions and required environment variables.`,
     GenerateWebhookServerSchema.shape,
     async (args) => {
       const params = GenerateWebhookServerSchema.parse(args);
@@ -93,7 +125,19 @@ export function registerWebhookTools(server: McpServer) {
   // Tool: Generate Alert Condition
   server.tool(
     "generate_alert_condition",
-    "Generate PineScript alertcondition() code for webhook integration",
+    `Generate PineScript alertcondition() code to add to indicators or strategies.
+
+Use this tool when the user wants to:
+- Add alert capabilities to existing scripts
+- Create multiple alert conditions from different signals
+- Prepare scripts for webhook integration
+
+Provide an array of conditions, each with:
+- name: Alert title shown in TradingView
+- expression: PineScript boolean condition (e.g., "ta.crossover(fastMA, slowMA)")
+- message: Description shown when alert triggers
+
+The generated code includes proper message formatting for webhook receivers with TradingView placeholders.`,
     GenerateAlertConditionSchema.shape,
     async (args) => {
       const params = GenerateAlertConditionSchema.parse(args);

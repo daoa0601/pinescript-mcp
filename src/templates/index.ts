@@ -1,5 +1,15 @@
 // PineScript v6 Templates
 // These templates provide starting points for code generation
+//
+// Template Categories:
+// - Base Templates: indicator, strategy, library scaffolds
+// - Indicator Components: RSI, MACD, Bollinger Bands, volume analysis
+// - Strategy Components: entry patterns, risk management, multi-timeframe
+// - Common Components: utilities for any script type
+
+// ============================================================================
+// BASE TEMPLATES
+// ============================================================================
 
 export const indicatorTemplate = `
 //@version=6
@@ -78,7 +88,11 @@ export {{this.name}}({{this.signature}}) =>
 {{/each}}
 `;
 
-// Common component templates
+// ============================================================================
+// COMMON COMPONENT SNIPPETS
+// Quick-reference code patterns for common operations
+// ============================================================================
+
 export const components = {
   sma: `
 // Simple Moving Average
@@ -177,3 +191,50 @@ alertcondition(longSignal, "Long Signal", "{{ticker}} - Long entry signal at {{c
 alertcondition(shortSignal, "Short Signal", "{{ticker}} - Short entry signal at {{close}}")
 `,
 };
+
+// ============================================================================
+// ADVANCED TEMPLATE DESCRIPTIONS
+// Reference for template files in components/ subdirectories
+// ============================================================================
+
+/**
+ * Indicator Templates (src/templates/components/indicators/)
+ *
+ * - rsi-advanced.pine: Advanced RSI with multi-timeframe support, divergence detection,
+ *   dynamic overbought/oversold levels, Stochastic RSI, and signal generation
+ *
+ * - macd-enhanced.pine: Enhanced MACD with 4-color histogram, divergence detection,
+ *   multi-timeframe analysis, Elder's Impulse System, and momentum analysis
+ *
+ * - bollinger-squeeze.pine: Bollinger Bands with Keltner Channel squeeze detection,
+ *   %B calculation, bandwidth analysis, volatility breakouts, and double BB zones
+ *
+ * - volume-profile.pine: Volume analysis including VWAP with bands, OBV with divergence,
+ *   accumulation/distribution, Money Flow Index, and climax volume detection
+ */
+
+/**
+ * Strategy Templates (src/templates/components/strategies/)
+ *
+ * - entry-patterns.pine: Entry signal patterns including channel breakouts,
+ *   volatility breakouts, MA pullbacks, Fibonacci retracements, engulfing patterns,
+ *   pin bars, and trend confirmation filters
+ *
+ * - risk-management.pine: Complete risk management toolkit with position sizing
+ *   (fixed %, risk-based, ATR-based, Kelly criterion), stop losses (%, ATR, swing-based),
+ *   trailing stops (%, ATR, Chandelier, SAR), take profits, and drawdown management
+ *
+ * - multi-timeframe.pine: Multi-timeframe analysis including HTF trend confirmation,
+ *   triple timeframe entry logic, HTF support/resistance, signal filtering with
+ *   higher timeframe trends/RSI, and timeframe comparison utilities
+ */
+
+/**
+ * Base Templates (src/templates/components/)
+ *
+ * - mean-reversion.pine: Mean reversion strategies with RSI/BB/Stoch extremes,
+ *   Z-score analysis, divergence entries, and ranging market filters
+ *
+ * - trend-following.pine: Trend following with MA-based trend detection,
+ *   ADX trend strength, HTF confirmation, pullback/breakout entries, and trailing stops
+ */

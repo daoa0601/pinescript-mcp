@@ -43,7 +43,16 @@ export function registerDeploymentTools(server: McpServer) {
   // Tool: Export Script
   server.tool(
     "export_script",
-    "Export PineScript code to a .pine file",
+    `Save PineScript code to a .pine file on disk.
+
+Use this tool when the user wants to:
+- Save generated code to a file for later use
+- Create a backup of their script
+- Organize multiple versions of a script
+
+The file will include a metadata header with export timestamp and version info (unless includeMetadata=false).
+
+Default output is current working directory. Specify outputDir for a different location.`,
     ExportScriptSchema.shape,
     async (args) => {
       const params = ExportScriptSchema.parse(args);
@@ -64,7 +73,17 @@ export function registerDeploymentTools(server: McpServer) {
   // Tool: Generate Deployment Guide
   server.tool(
     "generate_deployment_guide",
-    "Generate step-by-step manual deployment instructions for TradingView",
+    `Generate step-by-step instructions for manually deploying scripts to TradingView.
+
+Use this tool when the user needs help:
+- Adding their first script to TradingView
+- Understanding the deployment process
+- Setting up alerts after deployment
+- Troubleshooting common deployment issues
+
+Provide the scriptType (indicator, strategy, or library) and optionally list features the script has (alerts, tables, etc.) to get relevant instructions.
+
+Note: TradingView requires manual deployment - automated browser scripts violate their Terms of Service.`,
     GenerateGuideSchema.shape,
     async (args) => {
       const params = GenerateGuideSchema.parse(args);
@@ -85,7 +104,18 @@ export function registerDeploymentTools(server: McpServer) {
   // Tool: Generate Testing Checklist
   server.tool(
     "generate_testing_checklist",
-    "Generate a comprehensive testing checklist for the script",
+    `Generate a testing checklist customized to a specific PineScript script.
+
+Use this tool before deploying to ensure thorough testing. The checklist includes:
+- Pre-deployment checks (version, syntax, inputs)
+- Post-deployment verification (visuals, behavior)
+- Edge cases to test (different timeframes, asset classes, market conditions)
+- For strategies: backtesting recommendations (symbols, timeframes, key metrics)
+
+testScope options:
+- "quick": Essential checks only
+- "standard": Balanced coverage (default)
+- "comprehensive": Thorough testing including edge cases`,
     GenerateChecklistSchema.shape,
     async (args) => {
       const params = GenerateChecklistSchema.parse(args);
@@ -106,7 +136,18 @@ export function registerDeploymentTools(server: McpServer) {
   // Tool: Analyze Backtest Results
   server.tool(
     "analyze_backtest",
-    "Analyze backtest results from a TradingView screenshot description",
+    `Analyze trading strategy backtest results and provide performance assessment.
+
+Use this tool when the user shares backtest metrics from TradingView's Strategy Tester. Since images can't be directly processed, ask the user to describe what they see or list the key metrics.
+
+Analyzes:
+- Net Profit: Is the strategy profitable?
+- Profit Factor: Is the edge strong enough (>1.5 good, >2.0 excellent)?
+- Win Rate: What percentage of trades are winners?
+- Max Drawdown: How much risk is involved?
+- Total Trades: Is the sample size statistically significant?
+
+Returns: strengths, weaknesses, overall assessment, and specific recommendations for improvement.`,
     AnalyzeBacktestSchema.shape,
     async (args) => {
       const params = AnalyzeBacktestSchema.parse(args);

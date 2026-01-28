@@ -1,0 +1,21 @@
+{
+  "name": "tradingview-pinescript",
+  "displayName": "TradingView PineScript",
+  "description": "Generate, validate, and deploy PineScript v6 code for TradingView indicators and strategies",
+  "version": "1.0.0",
+  "skills": [
+    {
+      "name": "pinescript-v6",
+      "path": "skills/pinescript-v6.md",
+      "triggers": [
+        "pinescript",
+        "pine script",
+        "tradingview",
+        "trading view",
+        "indicator",
+        "strategy",
+        "backtest"
+      ]
+    }
+  ]
+}

@@ -22,7 +22,18 @@ export function registerValidationTools(server: McpServer) {
   // Tool: Validate Syntax
   server.tool(
     "validate_pinescript",
-    "Validate PineScript code for syntax errors and best practices",
+    `Validate PineScript code for syntax errors, deprecations, and best practices.
+
+Use this tool BEFORE deploying code to TradingView to catch:
+- Missing version declaration or script type (indicator/strategy/library)
+- Deprecated v5 syntax (study() instead of indicator(), security() instead of request.security())
+- v6-specific issues (boolean na checks, removed parameters)
+- Common mistakes (unbalanced brackets, typos like "colour")
+- Potential repainting issues (lookahead enabled)
+
+Returns: isValid status, list of errors, warnings, and specific suggestions for fixes.
+
+Enable strictMode for thorough v6 compliance checking. Disable for looser validation of v5 scripts.`,
     ValidateSyntaxSchema.shape,
     async (args) => {
       const params = ValidateSyntaxSchema.parse(args);
@@ -43,7 +54,21 @@ export function registerValidationTools(server: McpServer) {
   // Tool: Analyze Complexity
   server.tool(
     "analyze_complexity",
-    "Analyze PineScript code complexity and resource usage",
+    `Analyze PineScript code complexity and TradingView resource usage.
+
+Use this tool to understand:
+- Code structure (line count, comment ratio)
+- Resource usage (arrays, matrices, lines, labels, boxes, tables)
+- Declared limits (max_lines_count, max_labels_count)
+- Complexity metrics (loops, conditionals, nesting depth)
+- Performance concerns (request.security in loops, large lookbacks)
+
+Returns a complexity score (low/medium/high) and specific recommendations for optimization.
+
+Helpful for:
+- Scripts that run slowly on TradingView
+- Scripts approaching resource limits
+- Code review before publishing`,
     AnalyzeComplexitySchema.shape,
     async (args) => {
       const params = AnalyzeComplexitySchema.parse(args);
@@ -64,7 +89,20 @@ export function registerValidationTools(server: McpServer) {
   // Tool: Migrate to v6
   server.tool(
     "migrate_to_v6",
-    "Migrate PineScript v5 code to v6 with compatibility fixes",
+    `Migrate PineScript v5 (or earlier) code to v6 syntax.
+
+Use this tool when the user has older PineScript code that needs updating. Handles:
+- Version declaration update (@version=5 → @version=6)
+- Deprecated functions (study() → indicator(), security() → request.security())
+- Removed parameters (dynamic_requests no longer needed)
+- Boolean na handling (booleans can't be na in v6)
+
+Set autoFix=true to get the migrated code directly.
+Set autoFix=false (default) to see what changes are needed without applying them.
+
+Returns: list of changes, manual changes required, and warnings about behavioral differences.
+
+Note: Some v6 changes affect runtime behavior (short-circuit evaluation for and/or). Review logic after migration.`,
     MigrateToV6Schema.shape,
     async (args) => {
       const params = MigrateToV6Schema.parse(args);

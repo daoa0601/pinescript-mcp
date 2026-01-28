@@ -79,7 +79,20 @@ export function registerGenerationTools(server: McpServer) {
   // Tool: Generate Indicator
   server.tool(
     "generate_indicator",
-    "Generate a PineScript v6 indicator from a description",
+    `Generate a complete PineScript v6 indicator for TradingView.
+
+Use this tool when the user wants to create a visual analysis tool that displays on charts, such as:
+- Oscillators (RSI, MACD, Stochastic)
+- Moving averages and bands (SMA, EMA, Bollinger Bands)
+- Custom calculations and overlays
+- Support/resistance levels
+- Volume analysis tools
+
+For trading strategies with entry/exit signals and backtesting capability, use generate_strategy instead.
+
+Example inputs:
+- name: "RSI Divergence", description: "Show RSI with divergence detection", overlay: false
+- name: "Multi-MA Ribbon", description: "Display 5 EMAs as a ribbon overlay", overlay: true`,
     GenerateIndicatorSchema.shape,
     async (args) => {
       const params = GenerateIndicatorSchema.parse(args);
@@ -110,7 +123,19 @@ export function registerGenerationTools(server: McpServer) {
   // Tool: Generate Strategy
   server.tool(
     "generate_strategy",
-    "Generate a PineScript v6 backtestable strategy",
+    `Generate a complete PineScript v6 backtestable trading strategy for TradingView.
+
+Use this tool when the user wants to create automated trading logic with:
+- Entry and exit conditions
+- Position management (long, short, or both)
+- Risk management (stop loss, take profit)
+- Backtesting capability in TradingView's Strategy Tester
+
+For visual-only tools without trading logic, use generate_indicator instead.
+
+Example inputs:
+- name: "MA Crossover", entryCondition: "Fast MA crosses above slow MA", exitCondition: "Fast MA crosses below slow MA"
+- name: "RSI Reversal", entryCondition: "RSI crosses above 30", exitCondition: "RSI reaches 70", stopLoss: {type: "percent", value: 2}`,
     GenerateStrategySchema.shape,
     async (args) => {
       const params = GenerateStrategySchema.parse(args);
@@ -141,7 +166,16 @@ export function registerGenerationTools(server: McpServer) {
   // Tool: Modify Script
   server.tool(
     "modify_script",
-    "Modify or extend existing PineScript code",
+    `Analyze and suggest modifications for existing PineScript code.
+
+Use this tool when the user has existing code they want to:
+- Add new features to (alerts, info panels, additional indicators)
+- Fix or improve logic
+- Extend with additional conditions
+
+This tool analyzes the code structure and provides guidance. For implementing the actual changes, use generate_indicator or generate_strategy with the modified requirements.
+
+Example: User has an RSI indicator and wants to add divergence detection.`,
     ModifyScriptSchema.shape,
     async (args) => {
       const params = ModifyScriptSchema.parse(args);
@@ -172,7 +206,19 @@ export function registerGenerationTools(server: McpServer) {
   // Tool: Explain Script
   server.tool(
     "explain_script",
-    "Explain what a PineScript code does",
+    `Analyze and explain what PineScript code does.
+
+Use this tool when the user:
+- Wants to understand existing code (their own or found online)
+- Needs to know what indicators/features a script uses
+- Wants a breakdown of the script's logic
+
+Returns analysis including: script type, version, indicators used, plot count, and resource usage (arrays, tables, lines, etc.).
+
+Choose detailLevel based on user needs:
+- "brief": Quick summary of what the script does
+- "detailed": Full breakdown of components and logic
+- "line-by-line": Comprehensive explanation of each section`,
     ExplainScriptSchema.shape,
     async (args) => {
       const params = ExplainScriptSchema.parse(args);
